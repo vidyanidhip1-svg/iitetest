@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IITE — Online Exam Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --p:#1849f0;--pd:#0e30c7;--pl:#eef1ff;
+  --g:#0a9950;--gl:#e3f8ee;
+  --r:#e01f1f;--rl:#fde8e8;
+  --a:#c87a00;--al:#fff4dc;
+  --u:#6d28d9;--ul:#f3eeff;
+  --bg:#f4f6fb;--card:#fff;--txt:#0d1224;--mute:#6172a0;
+  --bdr:#e3e8f2;--inp:#fff;
+  --sh:0 1px 12px rgba(13,18,36,.07);
+  --shm:0 4px 24px rgba(13,18,36,.11);
+  --shl:0 12px 48px rgba(13,18,36,.15);
+  --rad:13px;--rads:8px;
+}
+[data-theme=dark]{
+  --bg:#070c1a;--card:#0e1426;--txt:#e4eaff;--mute:#6a7899;
+  --bdr:#1a2240;--inp:#121929;
+  --pl:#0a1640;--gl:#061a0e;--rl:#1f0606;--al:#1a1000;--ul:#130d28;
+  --sh:0 1px 12px rgba(0,0,0,.35);--shm:0 4px 24px rgba(0,0,0,.45);--shl:0 12px 48px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;transition:background .25s,color .25s}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex;animation:fadeUp .35s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* NAVBAR */
+.tnav{height:60px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);display:flex;align-items:center;padding:0 22px;gap:12px;position:sticky;top:0;z-index:300;flex-shrink:0;transition:background .25s}
+[data-theme=dark] .tnav{background:rgba(14,20,38,.9)}
+.brand{display:flex;align-items:center;gap:9px;cursor:pointer}
+.bmark{width:34px;height:34px;background:linear-gradient(140deg,var(--p),#5b72f5);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:13px;color:#fff;flex-shrink:0}
+.bname{font-family:'Instrument Serif',serif;font-size:1.1rem;color:var(--txt)}
+.bname b{color:var(--p);font-weight:400;font-style:italic}
+.ngap{flex:1}
+/* DB pill */
+.dbpill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:700;background:var(--bg);border:1.5px solid var(--bdr);white-space:nowrap}
+.dled{width:7px;height:7px;border-radius:50%;flex-shrink:0;transition:background .3s}
+.dled.on{background:var(--g);box-shadow:0 0 0 3px rgba(10,153,80,.18);animation:glow 2s infinite}
+.dled.off{background:var(--r)}
+.dled.wait{background:var(--a);animation:glow 1s infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.4}}
+.ibtn{width:34px;height:34px;border-radius:var(--rads);background:var(--bg);border:1.5px solid var(--bdr);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .18s}
+.ibtn:hover{border-color:var(--p)}
+.nbtn{padding:7px 15px;border-radius:var(--rads);font-size:.8rem;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .18s}
+.no{background:transparent;color:var(--mute);border:1.5px solid var(--bdr)}
+.no:hover{border-color:var(--p);color:var(--p)}
+.nf{background:var(--p);color:#fff;box-shadow:0 2px 10px rgba(24,73,240,.28)}
+.nf:hover{background:var(--pd);transform:translateY(-1px)}
+/* CARDS & FORMS */
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shl);padding:36px;width:100%;border:1px solid var(--bdr)}
+.fg{margin-bottom:14px}
+.fl{display:block;font-weight:700;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:5px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;padding:10px 13px;border:2px solid var(--bdr);border-radius:var(--rads);font-family:inherit;font-size:.88rem;color:var(--txt);background:var(--inp);outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,textarea:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(24,73,240,.1)}
+textarea{resize:vertical;min-height:76px}
+input[type=checkbox]{width:auto;accent-color:var(--p)}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:var(--rads);font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;border:none;transition:all .18s;white-space:nowrap}
+.bp{background:var(--p);color:#fff;box-shadow:0 2px 10px rgba(24,73,240,.25)}
+.bp:hover{background:var(--pd);transform:translateY(-1px)}
+.bp:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.bg{background:var(--g);color:#fff}
+.bg:hover{transform:translateY(-1px)}
+.br{background:var(--rl);color:var(--r);border:1.5px solid #f5b4b4}
+.br:hover{background:var(--r);color:#fff}
+.bo{background:transparent;border:1.5px solid var(--bdr);color:var(--mute)}
+.bo:hover{border-color:var(--p);color:var(--p)}
+.bs{padding:7px 13px;font-size:.78rem}
+.bfw{width:100%}
+/* ALERTS & BADGES */
+.al{padding:10px 14px;border-radius:var(--rads);font-size:.82rem;font-weight:600;margin-bottom:12px}
+.ag{background:var(--gl);color:#065738;border:1px solid #7dd3a8}
+.ar{background:var(--rl);color:#8b1010;border:1px solid #f5b4b4}
+.ab{background:var(--pl);color:#0e30c7;border:1px solid #b3bff9}
+.aa{background:var(--al);color:#7a4b00;border:1px solid #f0c870}
+.bdg{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.68rem;font-weight:700}
+.bdgg{background:var(--gl);color:#065738}
+.bdgr{background:var(--rl);color:#8b1010}
+.bdgb{background:var(--pl);color:#0e30c7}
+.bdgu{background:var(--ul);color:#4c18a0}
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--rads);border:1.5px solid var(--bdr);background:var(--card)}
+table{width:100%;border-collapse:collapse}
+th{background:var(--bg);font-size:.69rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);padding:9px 12px;text-align:left;white-space:nowrap}
+td{padding:9px 12px;font-size:.82rem;border-top:1px solid var(--bdr);vertical-align:middle}
+tr:hover td{background:rgba(24,73,240,.02)}
+hr{border:none;border-top:1px solid var(--bdr);margin:14px 0}
+.spin{display:inline-block;width:14px;height:14px;border:2.5px solid var(--bdr);border-top-color:var(--p);border-radius:50%;animation:sp .65s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* LOADING */
+#loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999}
+#loader .lspin{width:36px;height:36px;border:4px solid var(--bdr);border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite;margin-bottom:13px}
+#loader p{font-size:.84rem;font-weight:600;color:var(--mute)}
+/* HOME */
+.hero{flex:1;display:flex;align-items:center;justify-content:center;padding:44px 22px;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hblob{position:absolute;border-radius:50%;filter:blur(90px)}
+.hb1{width:480px;height:480px;background:var(--p);opacity:.07;top:-140px;left:-100px}
+.hb2{width:360px;height:360px;background:#5b72f5;opacity:.06;bottom:-80px;right:-60px}
+.hb3{width:280px;height:280px;background:var(--g);opacity:.05;top:40%;right:15%}
+[data-theme=dark] .hblob{opacity:.16}
+.hi{max-width:820px;width:100%;text-align:center;position:relative;z-index:1}
+.hbdg{display:inline-flex;align-items:center;gap:7px;padding:6px 15px;border-radius:20px;background:var(--pl);border:1.5px solid rgba(24,73,240,.2);font-size:.72rem;font-weight:700;color:var(--p);margin-bottom:20px}
+.hbdg-dot{width:5px;height:5px;border-radius:50%;background:var(--p);animation:glow 1.8s infinite}
+.hh{font-family:'Instrument Serif',serif;font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.1;letter-spacing:-.03em;color:var(--txt);margin-bottom:14px}
+.hh em{color:var(--p);font-style:italic}
+.hsub{font-size:.95rem;color:var(--mute);max-width:420px;margin:0 auto 28px;line-height:1.7}
+.hstats{display:flex;gap:26px;justify-content:center;margin-bottom:30px;flex-wrap:wrap}
+.hsn{font-family:'Instrument Serif',serif;font-size:1.7rem;color:var(--txt)}
+.hsl{font-size:.67rem;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hbtn{padding:13px 26px;border-radius:11px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;border:none;transition:all .22s;display:flex;align-items:center;gap:8px}
+.hbp{background:var(--p);color:#fff;box-shadow:0 5px 20px rgba(24,73,240,.3)}
+.hbp:hover{background:var(--pd);transform:translateY(-2px)}
+.hbo{background:var(--card);color:var(--txt);border:1.5px solid var(--bdr);box-shadow:var(--sh)}
+.hbo:hover{border-color:var(--p);color:var(--p);transform:translateY(-2px)}
+/* FEATURES */
+.feat{padding:40px 22px;border-top:1px solid var(--bdr);background:var(--card)}
+[data-theme=dark] .feat{background:#0a0f1e}
+.fi{max-width:820px;margin:0 auto}
+.ftag{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--p);margin-bottom:8px}
+.fh{font-family:'Instrument Serif',serif;font-size:1.7rem;color:var(--txt);margin-bottom:22px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.fc{padding:18px;border-radius:var(--rad);border:1.5px solid var(--bdr);background:var(--bg);transition:all .2s}
+.fc:hover{border-color:var(--p);box-shadow:var(--shm);transform:translateY(-2px)}
+.fci{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:9px}
+.fct{font-weight:700;font-size:.85rem;color:var(--txt);margin-bottom:3px}
+.fcd{font-size:.77rem;color:var(--mute);line-height:1.55}
+/* FORM SCREEN */
+.cw{flex:1;display:flex;align-items:center;justify-content:center;padding:22px;position:relative}
+.cw::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(24,73,240,.05),transparent 60%);pointer-events:none}
+.chip{padding:5px 13px;border-radius:14px;font-size:.75rem;font-weight:700;cursor:pointer;border:1.5px solid var(--bdr);background:var(--bg);color:var(--mute);transition:all .15s;font-family:inherit}
+.chip.on{border-color:var(--p);background:var(--pl);color:var(--p)}
+/* QUIZ */
+#quizScreen{background:var(--bg)}
+.qw{max-width:980px;width:100%;margin:0 auto;padding:15px}
+.qtb{background:var(--card);border-radius:var(--rad);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh);margin-bottom:11px;gap:10px;flex-wrap:wrap;border:1px solid var(--bdr)}
+.qi{font-weight:700;font-size:.84rem;color:var(--txt)}
+.qi span{color:var(--p)}
+.npill{background:var(--gl);color:#065738;padding:4px 11px;border-radius:14px;font-size:.74rem;font-weight:700}
+[data-theme=dark] .npill{background:#061a0e;color:#34c97a}
+.tmr{display:flex;align-items:center;gap:5px;background:var(--bg);padding:6px 13px;border-radius:22px;font-weight:800;font-size:.9rem;color:var(--txt);font-variant-numeric:tabular-nums;border:1.5px solid var(--bdr)}
+.tmr.warn{background:var(--rl);color:var(--r);border-color:#f5b4b4;animation:tp .9s infinite}
+.tmr.crit{background:var(--r);color:#fff;border-color:var(--r);animation:tp .45s infinite}
+@keyframes tp{0%,100%{opacity:1}50%{opacity:.6}}
+.pb{width:100%;background:var(--bdr);border-radius:3px;height:4px;margin-bottom:12px;overflow:hidden}
+.pf{height:100%;background:linear-gradient(90deg,var(--p),#5b72f5);border-radius:3px;transition:width .4s}
+.qbody{display:flex;gap:13px}
+.qm{flex:1;min-width:0}
+.qcard{background:var(--card);border-radius:var(--rad);padding:24px;box-shadow:var(--sh);margin-bottom:12px;border:1px solid var(--bdr);animation:fadeUp .25s ease}
+.qhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.qnl{font-size:.68rem;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:.1em}
+.qcb{font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:9px;background:var(--ul);color:var(--u)}
+.qtxt{font-size:.97rem;font-weight:600;color:var(--txt);line-height:1.65;margin-bottom:17px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:9px;border:2px solid var(--bdr);cursor:pointer;transition:all .15s;font-size:.86rem;font-weight:500;background:var(--card);color:var(--txt)}
+.opt:hover{border-color:var(--p);background:var(--pl)}
+.opt.sel{border-color:var(--p);background:var(--pl)}
+.olbl{width:26px;height:26px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.75rem;flex-shrink:0;color:var(--mute);border:1.5px solid var(--bdr);transition:all .15s}
+.opt.sel .olbl{background:var(--p);color:#fff;border-color:var(--p)}
+.opt.rc{border-color:var(--g);background:var(--gl)}
+.opt.rc .olbl{background:var(--g);color:#fff;border-color:var(--g)}
+.opt.rw{border-color:var(--r);background:var(--rl)}
+.opt.rw .olbl{background:var(--r);color:#fff;border-color:var(--r)}
+.qnav{display:flex;gap:8px;justify-content:space-between;align-items:center}
+/* PALETTE */
+.psb{width:188px;flex-shrink:0}
+.pbox{background:var(--card);border-radius:var(--rad);padding:14px;box-shadow:var(--sh);position:sticky;top:76px;border:1px solid var(--bdr)}
+.pbox h4{font-size:.68rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;margin-bottom:9px}
+.pgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:10px}
+.pb2{aspect-ratio:1;border-radius:5px;border:1.5px solid var(--bdr);background:var(--bg);font-size:.7rem;font-weight:800;cursor:pointer;color:var(--mute);transition:all .13s}
+.pb2.ans{background:var(--pl);border-color:var(--p);color:var(--p)}
+.pb2.cur{background:var(--p);border-color:var(--p);color:#fff}
+.pb2.flg{background:var(--al);border-color:var(--a);color:var(--a)}
+.pleg{font-size:.7rem;color:var(--mute)}
+.li{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.ld{width:9px;height:9px;border-radius:2px}
+/* RESULT */
+#resultScreen{background:var(--bg)}
+.ro{max-width:600px;width:100%;margin:0 auto;padding:20px}
+.rm{background:var(--card);border-radius:var(--rad);padding:32px;box-shadow:var(--shl);text-align:center;border:1px solid var(--bdr);margin-bottom:13px}
+.rava{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(140deg,var(--p),#5b72f5);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;font-weight:900;font-family:'Instrument Serif',serif}
+.rname{font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--txt);margin-bottom:2px}
+.rroll{font-size:.78rem;color:var(--mute);margin-bottom:13px}
+.ppass{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:22px;font-weight:800;font-size:.86rem;margin-bottom:16px}
+.ppass.pass{background:var(--gl);color:#065738}
+.ppass.fail{background:var(--rl);color:#8b1010}
+.sring{width:128px;height:128px;margin:0 auto 15px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.rnum{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--txt);z-index:1;line-height:1}
+.rden{font-size:.74rem;color:var(--mute);z-index:1}
+.rpct{font-size:1.3rem;font-weight:800;color:var(--txt);margin-bottom:3px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.rgb{padding:11px 6px;border-radius:9px;text-align:center}
+.rgb.c{background:var(--gl)}.rgb.w{background:var(--rl)}.rgb.s{background:var(--bg)}
+.rgn{font-size:1.4rem;font-weight:800}
+.rgb.c .rgn{color:var(--g)}.rgb.w .rgn{color:var(--r)}.rgb.s .rgn{color:var(--mute)}
+.rgl{font-size:.67rem;font-weight:700;color:var(--mute);text-transform:uppercase}
+.dbsave{font-size:.78rem;font-weight:700;padding:7px 13px;border-radius:7px;display:inline-block;margin-top:8px}
+.dbok{background:var(--gl);color:#065738}
+.dberr{background:var(--rl);color:#8b1010}
+.dbwait{background:var(--al);color:#7a4b00}
+/* REVIEW */
+.revi{background:var(--card);border-radius:var(--rads);padding:14px;margin-bottom:7px;box-shadow:var(--sh);border:1px solid var(--bdr)}
+.revq{font-weight:700;font-size:.84rem;color:var(--txt);margin-bottom:6px}
+.revo{padding:5px 11px;border-radius:6px;font-size:.79rem;border:1.5px solid var(--bdr);display:flex;align-items:center;gap:7px;color:var(--txt);background:var(--card);margin-bottom:3px}
+.revo.rc{border-color:var(--g);background:var(--gl);color:#065738}
+.revo.rw{border-color:var(--r);background:var(--rl);color:#8b1010}
+/* ADMIN */
+#adminScreen{flex-direction:row!important}
+.aside{width:220px;background:#060e22;display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;min-height:100vh}
+[data-theme=dark] .aside{background:#040810;border-right:1px solid var(--bdr)}
+.at{padding:18px 16px 13px;border-bottom:1px solid rgba(255,255,255,.06)}
+.at-brand{font-family:'Instrument Serif',serif;font-size:.97rem;color:#fff}
+.at-sub{font-size:.68rem;color:rgba(255,255,255,.3);margin-top:2px}
+.asec{font-size:.59rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.2);padding:12px 16px 4px}
+.alink{display:flex;align-items:center;gap:8px;padding:8px 14px;margin:1px 8px;border-radius:7px;cursor:pointer;font-size:.81rem;font-weight:600;color:rgba(255,255,255,.44);background:transparent;border:none;transition:all .16s;text-align:left;width:calc(100% - 16px);font-family:inherit}
+.alink:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.8)}
+.alink.on{background:rgba(24,73,240,.28);color:#fff}
+.alink .ic{font-size:.83rem;width:16px;text-align:center;flex-shrink:0}
+.adiv{height:1px;background:rgba(255,255,255,.05);margin:7px 14px}
+.apush{flex:1}
+.amain{flex:1;padding:24px;overflow-y:auto;background:var(--bg);min-width:0}
+.ap{display:none}
+.ap.on{display:block;animation:fadeUp .28s ease}
+.phd{margin-bottom:18px}
+.phd h2{font-family:'Instrument Serif',serif;font-size:1.55rem;color:var(--txt);margin-bottom:3px}
+.phd p{color:var(--mute);font-size:.81rem}
+.scrow{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px}
+.sc{background:var(--card);border-radius:var(--rads);padding:16px;box-shadow:var(--sh);border:1px solid var(--bdr);transition:transform .18s}
+.sc:hover{transform:translateY(-2px)}
+.sc-ico{font-size:1.3rem;margin-bottom:7px}
+.sc-n{font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--txt)}
+.sc-l{font-size:.71rem;color:var(--mute);font-weight:600}
+.sc-live{font-size:.67rem;font-weight:700;color:var(--g);margin-top:3px;display:flex;align-items:center;gap:3px}
+.mchart{background:var(--card);border-radius:var(--rads);padding:16px;box-shadow:var(--sh);border:1px solid var(--bdr);margin-bottom:16px}
+.mchart h4{font-size:.71rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.mbars{display:flex;align-items:flex-end;gap:5px;height:62px}
+.mbc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.mb{width:100%;border-radius:3px 3px 0 0;min-height:3px;transition:height .7s ease}
+.mbl{font-size:.58rem;color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30px;text-align:center}
+.qform{background:var(--card);border-radius:var(--rad);padding:20px;box-shadow:var(--sh);margin-bottom:18px;border:1px solid var(--bdr)}
+.og2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qitem{background:var(--card);border-radius:var(--rads);padding:12px 14px;margin-bottom:6px;box-shadow:var(--sh);display:flex;align-items:flex-start;gap:11px;border:1px solid var(--bdr)}
+.qnb{width:26px;height:26px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--p);flex-shrink:0;font-size:.75rem;border:1.5px solid var(--bdr)}
+.qc{flex:1;min-width:0}
+.qq{font-weight:700;font-size:.83rem;color:var(--txt);margin-bottom:3px}
+.qopts{display:flex;gap:4px;flex-wrap:wrap}
+.qtg{padding:2px 7px;border-radius:4px;font-size:.67rem;font-weight:700;background:var(--bg);color:var(--mute);border:1px solid var(--bdr)}
+.qtg.ctg{background:var(--gl);color:#065738;border-color:#7dd3a8}
+.qctg{padding:2px 7px;border-radius:4px;font-size:.65rem;font-weight:700;background:var(--ul);color:var(--u)}
+.tbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tgap{flex:1}
+.upz{border:2px dashed var(--bdr);border-radius:var(--rad);padding:24px;text-align:center;cursor:pointer;transition:all .18s;background:var(--bg)}
+.upz:hover{border-color:var(--p);background:var(--pl)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:13px}
+.scard{background:var(--card);border-radius:var(--rads);padding:13px;box-shadow:var(--sh);border:1px solid var(--bdr)}
+/* STEPS */
+.step{display:flex;gap:10px;margin-bottom:12px;font-size:.82rem}
+.stepn{width:22px;height:22px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.71rem;flex-shrink:0;margin-top:1px}
+.stepb a{color:var(--p);font-weight:700}
+code{background:var(--bg);padding:1px 6px;border-radius:4px;font-family:monospace;font-size:.83em;border:1px solid var(--bdr)}
+/* MODALS */
+.mwrap{position:fixed;inset:0;background:rgba(10,14,30,.6);display:flex;align-items:center;justify-content:center;z-index:800;padding:15px;backdrop-filter:blur(8px);animation:fadeUp .18s ease}
+.mbox{background:var(--card);border-radius:var(--rad);padding:24px;max-width:420px;width:100%;box-shadow:var(--shl);border:1px solid var(--bdr)}
+.mbox h3{font-family:'Instrument Serif',serif;font-size:1.2rem;color:var(--txt);margin-bottom:6px}
+.mbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+/* ANALYTICS */
+.angrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ancard{background:var(--card);border-radius:var(--rads);padding:16px;box-shadow:var(--sh);border:1px solid var(--bdr)}
+.ancard h4{font-size:.7rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.dbars{display:flex;align-items:flex-end;gap:7px;height:90px}
+.dbc{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.dbn{font-size:.73rem;font-weight:700;color:var(--txt);text-align:center}
+.dbr{width:100%;border-radius:3px 3px 0 0;min-height:3px;background:linear-gradient(180deg,#5b72f5,var(--p));transition:height .8s ease}
+.dbl{font-size:.63rem;color:var(--mute);text-align:center}
+/* PRINT */
+@media print{.no-print{display:none!important}body{background:#fff!important}}
+/* RESPONSIVE */
+@media(max-width:820px){
+  .qbody{flex-direction:column}.psb{width:100%}.pbox{position:static}
+  #adminScreen{flex-direction:column!important}
+  .aside{width:100%;min-height:auto;flex-direction:row;overflow-x:auto;padding:8px}
+  .at,.asec,.adiv,.apush{display:none}
+  .alink{white-space:nowrap;padding:7px 11px;margin:2px}
+  .scrow{grid-template-columns:1fr 1fr}.sgrid{grid-template-columns:1fr}
+  .angrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){.fgrid{grid-template-columns:1fr}.scrow{grid-template-columns:1fr 1fr}.hh{font-size:1.9rem}.hstats{gap:16px}}
+</style>
+</head>
+<body>
+
+<!-- ====================================================
+     DATABASE LAYER — Google Sheets via Apps Script
+     Works on: file://, http://, https://, ANY browser, ANY device
+==================================================== -->
+<script>
+// ═══════════════════════════════════════════════════════════
+//  GOOGLE SHEETS DATABASE CONFIG
+//  Steps to setup (2 minutes):
+//  1. Go to https://script.google.com
+//  2. Click "New Project"
+//  3. Paste the Apps Script code from Admin > DB Setup tab
+//  4. Click Deploy > New Deployment > Web App
+//  5. Set "Who has access" = Anyone
+//  6. Copy the URL and paste in Admin > DB Setup tab
+// ═══════════════════════════════════════════════════════════
+var DB_URL = 'https://script.google.com/macros/s/AKfycbyTeshH8z4hMiyCSb3xHEhRFXnGUCEfT7FmaOx46l1uaFJSpLSgnYcj5xH_sNk9KVoN5w/exec';
+
+function dbSetStatus(state, txt) {
+  document.querySelectorAll('.dled').forEach(function(d){ d.className = 'dled '+state; });
+  document.querySelectorAll('.dtxt').forEach(function(d){ d.textContent = txt; });
+}
+
+// Smart fetch: tries normal fetch first, falls back to JSONP
+function smartGet(params, callback) {
+  // Try normal fetch first (works when hosted on http/https)
+  fetch(DB_URL + '?' + params + '&t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(data){ callback(data); })
+    .catch(function() {
+      // Fallback: JSONP (works from file://)
+      var cbName = 'iite_' + Date.now();
+      var script = document.createElement('script');
+      var done = false;
+      window[cbName] = function(data) {
+        if(done)return; done=true;
+        try{delete window[cbName];}catch(e){}
+        if(script.parentNode)script.parentNode.removeChild(script);
+        callback(data);
+      };
+      script.onerror = function(){ if(done)return; done=true; callback(null); };
+      script.src = DB_URL + '?' + params + '&callback=' + cbName + '&t=' + Date.now();
+      document.head.appendChild(script);
+    });
+}
+
+function postData(obj, cb) {
+  fetch(DB_URL, {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify(obj)
+  }).then(function(){ cb&&cb(true); })
+    .catch(function(){ cb&&cb(false); });
+}
+
+window.dbSave   = function(obj,cb){ postData({action:'save',data:obj},cb); };
+window.dbLoad   = function(cb){ smartGet('action=load', function(d){ cb(Array.isArray(d)?d:null); }); };
+window.dbDel    = function(idx,cb){ postData({action:'delete',idx:idx},cb); };
+window.dbDelAll = function(cb){ postData({action:'deleteAll'},cb); };
+
+function dbTest() {
+  dbSetStatus('wait','Connecting...');
+  smartGet('action=ping', function(data) {
+    if(data && data.ok){
+      dbSetStatus('on','Connected');
+    } else {
+      dbSetStatus('off','Not Connected');
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(dbTest, 800); });
+</script>
+
+<!-- ====== LOADING ====== -->
+<div id="loader">
+  <div class="lspin"></div>
+  <p>IITE Exam Portal loading...</p>
+</div>
+
+<!-- ════════════════════════════
+     HOME
+════════════════════════════ -->
+<div id="homeScreen" class="screen">
+  <nav class="tnav no-print">
+    <div class="brand" onclick="goS('homeScreen')">
+      <div class="bmark">II</div>
+      <span class="bname">IITE <b>Exam</b></span>
+    </div>
+    <div class="ngap"></div>
+    <div class="dbpill"><div class="dled wait"></div><span class="dtxt">Connecting...</span></div>
+    <div class="ibtn" onclick="toggleTheme()" id="tBtn">🌙</div>
+    <button class="nbtn no" onclick="goS('adminLoginScreen')">⚙️ Admin</button>
+    <button class="nbtn nf" onclick="startFlow()">Take Exam →</button>
+  </nav>
+  <div class="hero">
+    <div class="hbg">
+      <div class="hblob hb1"></div><div class="hblob hb2"></div><div class="hblob hb3"></div>
+    </div>
+    <div class="hi">
+      <div class="hbdg"><div class="hbdg-dot"></div>IITE Online Examination System v2.0</div>
+      <h1 class="hh">IITE <em>Online</em><br>Examination Portal</h1>
+      <p class="hsub">Professional MCQ-based exam platform with real-time results, live admin dashboard, and instant score reports.</p>
+      <div class="hstats">
+        <div><div class="hsn" id="hs-q">—</div><div class="hsl">Questions</div></div>
+        <div><div class="hsn" id="hs-a">—</div><div class="hsl">Total Attempts</div></div>
+        <div><div class="hsn" id="hs-avg">—</div><div class="hsl">Avg Score</div></div>
+      </div>
+      <div class="hbtns">
+        <button class="hbtn hbp" onclick="startFlow()">🎓 Start Examination</button>
+        <button class="hbtn hbo" onclick="goS('adminLoginScreen')">⚙️ Admin Panel</button>
+      </div>
+    </div>
+  </div>
+  <div class="feat no-print">
+    <div class="fi">
+      <div class="ftag">Platform Features</div>
+      <div class="fh">Everything you need for online exams</div>
+      <div class="fgrid">
+        <div class="fc"><div class="fci" style="background:var(--pl)">📊</div><div class="fct">Live Admin Dashboard</div><div class="fcd">All candidate results visible in real-time from any device.</div></div>
+        <div class="fc"><div class="fci" style="background:var(--gl)">🗂️</div><div class="fct">Google Sheets Database</div><div class="fcd">Results saved to Google Sheets — easy to view, filter & download.</div></div>
+        <div class="fc"><div class="fci" style="background:var(--ul)">❓</div><div class="fct">Question Management</div><div class="fcd">Add, edit, delete questions. Bulk upload via JSON. Category support.</div></div>
+        <div class="fc"><div class="fci" style="background:var(--al)">⏱️</div><div class="fct">Timed Exam</div><div class="fcd">Countdown timer, auto-submit, question flagging.</div></div>
+        <div class="fc"><div class="fci" style="background:var(--rl)">⚠️</div><div class="fct">Negative Marking</div><div class="fcd">Optional negative marking with configurable deduction.</div></div>
+        <div class="fc"><div class="fci" style="background:var(--gl)">📱</div><div class="fct">Any Device</div><div class="fcd">Works on mobile, tablet, desktop — no installation needed.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     NAME SCREEN
+════════════════════════════ -->
+<div id="nameScreen" class="screen">
+  <nav class="tnav no-print">
+    <div class="brand" onclick="goS('homeScreen')"><div class="bmark">II</div><span class="bname">IITE <b>Exam</b></span></div>
+    <div class="ngap"></div>
+    <div class="dbpill"><div class="dled wait"></div><span class="dtxt">...</span></div>
+    <div class="ibtn" onclick="toggleTheme()">🌙</div>
+  </nav>
+  <div class="cw">
+    <div class="card" style="max-width:480px">
+      <h2 style="font-family:'Instrument Serif',serif;font-size:1.55rem;color:var(--txt);margin-bottom:4px" id="examTitle">Examination</h2>
+      <p style="color:var(--mute);font-size:.82rem;margin-bottom:20px" id="examMeta">Loading...</p>
+      <div id="negNotice" class="al ar" style="display:none">⚠️ Negative marking: –<span id="negD">0.25</span> per wrong answer</div>
+      <div class="fg">
+        <label class="fl">Full Name *</label>
+        <input type="text" id="cName" placeholder="Enter your full name" oninput="checkName()"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Roll Number / ID</label>
+        <input type="text" id="cRoll" placeholder="e.g. IITE-2024-001 (optional)"/>
+      </div>
+      <div class="fg" id="catGrp">
+        <label class="fl">Select Subject / Category *</label>
+        <p style="font-size:.75rem;color:var(--mute);margin-bottom:7px">Apna subject chunein — sirf us category ke 30 random questions aayenge</p>
+        <div id="catChips" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:5px"></div>
+      </div>
+      <button class="btn bp bfw" id="beginBtn" disabled onclick="beginExam()">Begin Examination →</button>
+      <div style="margin-top:10px"><button class="btn bo bs" onclick="goS('homeScreen')">← Back</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     QUIZ SCREEN
+════════════════════════════ -->
+<div id="quizScreen" class="screen">
+  <nav class="tnav no-print">
+    <div class="brand"><div class="bmark">II</div><span class="bname">IITE <b>Exam</b></span></div>
+    <div class="ngap"></div>
+    <div class="tmr" id="timerEl">⏱ 00:00</div>
+    <button class="btn br bs no-print" onclick="confirmSub()">Submit Exam</button>
+  </nav>
+  <div class="qw">
+    <div class="qtb">
+      <div class="qi">Q <span id="qCur">1</span>/<span id="qTot">0</span></div>
+      <div class="npill" id="qPill"></div>
+    </div>
+    <div class="pb"><div class="pf" id="progBar" style="width:0%"></div></div>
+    <div class="qbody">
+      <div class="qm">
+        <div class="qcard">
+          <div class="qhdr">
+            <div class="qnl" id="qnlbl">QUESTION 1</div>
+            <div class="qcb" id="qcatb" style="display:none"></div>
+          </div>
+          <div class="qtxt" id="qTxt">Loading...</div>
+          <div class="opts" id="optsEl"></div>
+          <div id="negHint" style="display:none;font-size:.72rem;color:var(--r);font-weight:700;text-align:center;padding-top:7px">
+            −<span id="negHV">0.25</span> per wrong answer
+          </div>
+        </div>
+        <div class="qnav">
+          <button class="btn bo bs" id="prevBtn" onclick="navQ(-1)">← Prev</button>
+          <button class="btn bs" id="flagBtn" onclick="toggleFlag()" style="background:var(--al);color:var(--a);border:1.5px solid #f0c870;font-weight:700">🚩 Flag</button>
+          <button class="btn bp bs" id="nextBtn" onclick="navQ(1)">Next →</button>
+        </div>
+      </div>
+      <div class="psb">
+        <div class="pbox">
+          <h4>Question Map</h4>
+          <div class="pgrid" id="palGrid"></div>
+          <div class="pleg">
+            <div class="li"><div class="ld" style="background:var(--pl);border:1.5px solid var(--p)"></div>Answered</div>
+            <div class="li"><div class="ld" style="background:var(--bg);border:1.5px solid var(--bdr)"></div>Pending</div>
+            <div class="li"><div class="ld" style="background:var(--al);border:1.5px solid var(--a)"></div>Flagged</div>
+          </div>
+          <hr/>
+          <button class="btn bg bs bfw" style="margin-top:7px" onclick="confirmSub()">🏁 Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     RESULT SCREEN
+════════════════════════════ -->
+<div id="resultScreen" class="screen">
+  <nav class="tnav no-print">
+    <div class="brand"><div class="bmark">II</div><span class="bname">IITE <b>Exam</b></span></div>
+    <div class="ngap"></div>
+    <div class="ibtn" onclick="toggleTheme()">🌙</div>
+  </nav>
+  <div class="ro">
+    <div class="rm print-area">
+      <div class="rava" id="rAva">A</div>
+      <div class="rname" id="rName">—</div>
+      <div class="rroll" id="rRoll"></div>
+      <div class="ppass pass" id="rBadge">✅ PASSED</div>
+      <div class="sring">
+        <svg viewBox="0 0 128 128" width="128" height="128">
+          <circle cx="64" cy="64" r="54" fill="none" stroke="var(--bdr)" stroke-width="10"/>
+          <circle id="sarc" cx="64" cy="64" r="54" fill="none" stroke="var(--p)" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3" style="transition:stroke-dashoffset 1.2s ease"/>
+        </svg>
+        <div class="rnum" id="rNum">0</div>
+        <div class="rden" id="rDen">/0</div>
+      </div>
+      <div class="rpct" id="rPct">0%</div>
+      <div class="rgrid">
+        <div class="rgb c"><div class="rgn" id="rC">0</div><div class="rgl">✅ Correct</div></div>
+        <div class="rgb w"><div class="rgn" id="rW">0</div><div class="rgl">❌ Wrong</div></div>
+        <div class="rgb s"><div class="rgn" id="rS">0</div><div class="rgl">⬜ Skipped</div></div>
+      </div>
+      <div id="negDed" class="al ar" style="display:none;margin-top:8px">Negative deduction: −<span id="negDV">0</span> marks</div>
+      <div id="dbSaveEl" style="margin-top:8px"></div>
+      <div style="font-size:.71rem;color:var(--mute);margin-top:7px" id="rDate"></div>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0">
+      <button class="btn bp" onclick="startFlow()">🔄 Retake</button>
+      <button class="btn bo" onclick="window.print()">🖨️ Print</button>
+      <button class="btn bo" onclick="goS('homeScreen')">🏠 Home</button>
+    </div>
+    <div class="no-print" id="revSec">
+      <h3 style="text-align:center;margin-bottom:10px;font-family:'Instrument Serif',serif;font-size:1.2rem;color:var(--txt)">Answer Review</h3>
+      <div id="revEl"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     ADMIN LOGIN
+════════════════════════════ -->
+<div id="adminLoginScreen" class="screen">
+  <nav class="tnav no-print">
+    <div class="brand" onclick="goS('homeScreen')"><div class="bmark">II</div><span class="bname">IITE <b>Exam</b></span></div>
+    <div class="ngap"></div>
+    <div class="ibtn" onclick="toggleTheme()">🌙</div>
+  </nav>
+  <div class="cw">
+    <div class="card" style="max-width:420px">
+      <h2 style="font-family:'Instrument Serif',serif;font-size:1.5rem;color:var(--txt);margin-bottom:4px">Admin Login</h2>
+      <p style="color:var(--mute);font-size:.82rem;margin-bottom:20px">Administrator access only.</p>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <input type="password" id="apwd" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doLogin()"/>
+      </div>
+      <div id="loginErr" class="al ar" style="display:none">Incorrect password.</div>
+      <button class="btn bp bfw" onclick="doLogin()">Login →</button>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <button class="btn bo bs" onclick="goS('homeScreen')">← Back</button>
+        <span style="font-size:.72rem;color:var(--mute)">Default: <code>admin123</code></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     ADMIN PANEL
+════════════════════════════ -->
+<div id="adminScreen" class="screen" style="display:none">
+  <aside class="aside">
+    <div class="at">
+      <div class="at-brand">IITE Admin</div>
+      <div class="at-sub">Examination Management</div>
+    </div>
+    <div class="asec">Overview</div>
+    <button class="alink on" onclick="aTab('dashboard')" id="abt-dashboard"><span class="ic">📊</span>Dashboard</button>
+    <button class="alink" onclick="aTab('results')" id="abt-results"><span class="ic">🏆</span>All Results</button>
+    <button class="alink" onclick="aTab('analytics')" id="abt-analytics"><span class="ic">📈</span>Analytics</button>
+    <div class="asec">Questions</div>
+    <button class="alink" onclick="aTab('questions')" id="abt-questions"><span class="ic">❓</span>Manage Questions</button>
+    <button class="alink" onclick="aTab('upload')" id="abt-upload"><span class="ic">📁</span>Upload JSON</button>
+    <div class="asec">Config</div>
+    <button class="alink" onclick="aTab('settings')" id="abt-settings"><span class="ic">⚙️</span>Settings</button>
+    <button class="alink" onclick="aTab('dbsetup')" id="abt-dbsetup"><span class="ic">🗂️</span>DB Setup</button>
+    <div class="apush"></div>
+    <div class="adiv"></div>
+    <button class="alink" onclick="doLogout()" style="color:#f87171;margin-bottom:8px"><span class="ic">🚪</span>Logout</button>
+  </aside>
+  <main class="amain">
+
+    <!-- DASHBOARD -->
+    <div id="ap-dashboard" class="ap on">
+      <div class="phd"><h2>Dashboard</h2><p>Live overview of all exam activity</p></div>
+      <div id="adBar" class="al ab" style="margin-bottom:16px"><span class="spin"></span> Checking database...</div>
+      <div class="scrow">
+        <div class="sc"><div class="sc-ico">❓</div><div class="sc-n" id="ds-q">—</div><div class="sc-l">Questions</div></div>
+        <div class="sc"><div class="sc-ico">📋</div><div class="sc-n" id="ds-a">—</div><div class="sc-l">Total Attempts</div><div class="sc-live"><span class="dled on" style="display:inline-block"></span>Live</div></div>
+        <div class="sc"><div class="sc-ico">✅</div><div class="sc-n" id="ds-p">—</div><div class="sc-l">Passed</div></div>
+        <div class="sc"><div class="sc-ico">📈</div><div class="sc-n" id="ds-avg">—</div><div class="sc-l">Avg Score</div></div>
+      </div>
+      <div class="mchart">
+        <h4>Last 10 Results</h4>
+        <div class="mbars" id="miniChart"><span style="color:var(--mute);font-size:.78rem">No data yet</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn bp bs" onclick="aTab('questions')">+ Add Questions</button>
+        <button class="btn bo bs" onclick="loadResults()">🔄 Refresh Results</button>
+        <button class="btn br bs" onclick="confirmClear()">🗑️ Clear All Results</button>
+      </div>
+    </div>
+
+    <!-- ALL RESULTS -->
+    <div id="ap-results" class="ap">
+      <div class="phd"><h2>All Results</h2><p>Every candidate submission from the database</p></div>
+      <div id="resBar" class="al ab" style="margin-bottom:12px"><span class="spin"></span> Loading...</div>
+      <div class="tbar">
+        <div class="tgap"></div>
+        <select id="rfSt" style="padding:7px 11px;font-size:.79rem;width:115px;border-radius:var(--rads);border:1.5px solid var(--bdr);background:var(--inp);color:var(--txt);font-family:inherit" onchange="filterRes()">
+          <option value="">All</option><option value="pass">Pass Only</option><option value="fail">Fail Only</option>
+        </select>
+        <input type="text" id="rfSr" placeholder="🔍 Search name..." style="width:148px;padding:7px 11px;font-size:.79rem" oninput="filterRes()"/>
+        <button class="btn bo bs" onclick="expCSV()">⬇️ CSV</button>
+        <button class="btn br bs" onclick="confirmClear()">🗑️ Clear All</button>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Name</th><th>Roll No</th><th>Category</th>
+            <th>Score</th><th>%</th><th>Status</th><th>Date</th><th>Time</th>
+          </tr></thead>
+          <tbody id="resTb"></tbody>
+        </table>
+      </div>
+      <div id="noRes" style="text-align:center;padding:34px;color:var(--mute);display:none">
+        <div style="font-size:1.8rem;margin-bottom:8px">📋</div>No results yet.
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="ap-analytics" class="ap">
+      <div class="phd"><h2>Analytics</h2><p>Score distribution and performance insights</p></div>
+      <div id="anEl"></div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div id="ap-questions" class="ap">
+      <div class="phd"><h2>Manage Questions</h2><p>Add, edit, remove questions</p></div>
+      <div id="qAlertEl"></div>
+      <div class="qform">
+        <div style="font-size:.74rem;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px">Add New Question</div>
+        <div class="fg"><label class="fl">Question Text *</label><textarea id="nQT" placeholder="Type question here..."></textarea></div>
+        <div class="og2">
+          <div class="fg" style="margin-bottom:9px"><label class="fl">Option A *</label><input type="text" id="nOA"/></div>
+          <div class="fg" style="margin-bottom:9px"><label class="fl">Option B *</label><input type="text" id="nOB"/></div>
+          <div class="fg" style="margin-bottom:9px"><label class="fl">Option C *</label><input type="text" id="nOC"/></div>
+          <div class="fg" style="margin-bottom:9px"><label class="fl">Option D *</label><input type="text" id="nOD"/></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="fg" style="margin:0"><label class="fl">Correct Answer *</label>
+            <select id="nAns"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+          <div class="fg" style="margin:0"><label class="fl">Category</label>
+            <input type="text" id="nCat" placeholder="e.g. Science" list="catSug"/>
+            <datalist id="catSug"></datalist></div>
+        </div>
+        <div id="addErr" class="al ar" style="display:none;margin-top:10px"></div>
+        <button class="btn bp" style="margin-top:11px" onclick="addQ()">+ Add Question</button>
+      </div>
+      <div class="tbar">
+        <h3 style="margin:0;font-size:.84rem;font-weight:800" id="qHd">Questions (0)</h3>
+        <div class="tgap"></div>
+        <input type="text" id="qSrch" placeholder="🔍 Search..." style="width:138px;padding:7px 11px;font-size:.78rem" oninput="renderQList()"/>
+        <select id="qCatF" style="width:120px;padding:7px 11px;font-size:.78rem;border-radius:var(--rads);border:1.5px solid var(--bdr);background:var(--inp);color:var(--txt);font-family:inherit" onchange="renderQList()"><option value="">All</option></select>
+        <button class="btn bo bs" onclick="dlQs()">⬇️ Export</button>
+        <button class="btn br bs" onclick="if(confirm('Delete all questions?')){Qs=[];saveL();renderQList();renderDash()}">🗑️ Clear</button>
+      </div>
+      <div id="qListEl"></div>
+    </div>
+
+    <!-- UPLOAD -->
+    <div id="ap-upload" class="ap">
+      <div class="phd"><h2>Upload Questions</h2><p>Bulk import via JSON</p></div>
+      <div style="background:var(--card);border-radius:var(--rad);padding:20px;box-shadow:var(--sh);border:1px solid var(--bdr)">
+        <div class="upz" onclick="document.getElementById('jFile').click()">
+          <div style="font-size:1.8rem;margin-bottom:7px">📂</div>
+          <div style="font-weight:700;color:var(--txt);margin-bottom:3px">Click to upload .json</div>
+          <div style="font-size:.77rem;color:var(--mute)">20–50 questions</div>
+        </div>
+        <input type="file" id="jFile" accept=".json" onchange="handleUp(event)" style="display:none"/>
+        <div id="upMsg" style="margin-top:10px"></div>
+        <hr/>
+        <h4 style="font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:8px">JSON Format:</h4>
+        <pre style="background:var(--bg);padding:12px;border-radius:7px;font-size:.76rem;overflow-x:auto;color:var(--txt);border:1px solid var(--bdr);line-height:1.55">[
+  {
+    "question": "CCC stands for?",
+    "options": ["Course on Computer Concepts","Certificate Course","Computer Course","None"],
+    "answer": "A",
+    "category": "CCC"
+  },
+  {
+    "question": "HTML stands for?",
+    "options": ["Hyper Text Markup Language","High Text Making Language","Hyper Transfer Markup","None"],
+    "answer": "A",
+    "category": "O LEVEL M4-R5"
+  }
+]</pre>
+        <button class="btn bo bs" style="margin-top:10px" onclick="dlSample()">⬇️ Sample JSON</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="ap-settings" class="ap">
+      <div class="phd"><h2>Settings</h2><p>Configure exam parameters</p></div>
+      <div style="background:var(--card);border-radius:var(--rad);padding:20px;box-shadow:var(--sh);border:1px solid var(--bdr)">
+        <div class="sgrid">
+          <div class="scard"><label class="fl">Exam Title</label><input type="text" id="sTitle"/></div>
+          <div class="scard"><label class="fl">Time (minutes)</label><input type="number" id="sTime" min="1" max="180"/></div>
+          <div class="scard"><label class="fl">Pass Percentage (%)</label><input type="number" id="sPass" min="1" max="100"/></div>
+        </div>
+        <div class="sgrid">
+          <div class="scard">
+            <label class="fl" style="margin-bottom:8px">Negative Marking</label>
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;font-size:.81rem;margin-bottom:7px"><input type="checkbox" id="sNeg" onchange="toggleNeg()"/> Enable</label>
+            <div id="negBox" style="display:none"><label class="fl">Deduction per wrong</label><input type="number" id="sNegV" min="0.05" max="2" step="0.05"/></div>
+          </div>
+          <div class="scard">
+            <label class="fl" style="margin-bottom:8px">Shuffle</label>
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;font-size:.81rem;margin-bottom:6px"><input type="checkbox" id="sShQ"/> Shuffle questions</label>
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;font-size:.81rem"><input type="checkbox" id="sShO"/> Shuffle options</label>
+          </div>
+          <div class="scard">
+            <label class="fl" style="margin-bottom:8px">Display</label>
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;font-size:.81rem"><input type="checkbox" id="sShowC"/> Show category on quiz</label>
+          </div>
+        </div>
+        <hr/>
+        <h4 style="font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:10px">Change Admin Password</h4>
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+          <div class="fg" style="margin:0;flex:1;min-width:130px"><label class="fl">New Password</label><input type="password" id="nPwd" placeholder="New"/></div>
+          <div class="fg" style="margin:0;flex:1;min-width:130px"><label class="fl">Confirm</label><input type="password" id="cPwd" placeholder="Confirm"/></div>
+          <button class="btn bp bs" onclick="changePwd()">Update</button>
+        </div>
+        <div id="pwdMsg" style="margin-top:8px"></div>
+        <hr/>
+        <div style="display:flex;gap:9px;align-items:center">
+          <button class="btn bg bs" onclick="saveSet()">💾 Save Settings</button>
+          <span id="savedEl" style="display:none;color:var(--g);font-weight:700;font-size:.81rem">✅ Saved!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATABASE SETUP -->
+    <div id="ap-dbsetup" class="ap">
+      <div class="phd"><h2>Database Setup</h2><p>Connect to Google Sheets — works on ALL devices</p></div>
+
+      <!-- NETLIFY BANNER - Most Important -->
+      <div style="background:linear-gradient(135deg,#1849f0,#5b72f5);border-radius:var(--rad);padding:22px;margin-bottom:20px;color:#fff">
+        <div style="font-size:1.1rem;font-weight:800;margin-bottom:6px">🚀 Sabse Pehle — File Online Host Karein</div>
+        <div style="font-size:.85rem;opacity:.9;margin-bottom:14px">File locally (file://) open karne se database kaam nahi karta. Netlify par host karo — 60 seconds, bilkul free!</div>
+        <div style="background:rgba(255,255,255,.15);border-radius:9px;padding:14px;font-size:.84rem;margin-bottom:12px">
+          <div style="font-weight:800;margin-bottom:8px">Steps:</div>
+          <div style="margin-bottom:5px">1️⃣ &nbsp;<a href="https://app.netlify.com/drop" target="_blank" style="color:#fff;font-weight:700;text-decoration:underline">app.netlify.com/drop</a> kholein</div>
+          <div style="margin-bottom:5px">2️⃣ &nbsp;index.html file drag &amp; drop karein</div>
+          <div style="margin-bottom:5px">3️⃣ &nbsp;URL milega: <code style="background:rgba(255,255,255,.2);color:#fff;border:none">https://xyz.netlify.app</code></div>
+          <div>4️⃣ &nbsp;Yeh URL sab candidates ko share karein ✅</div>
+        </div>
+        <div style="font-size:.8rem;opacity:.75">Netlify par host hone ke baad database automatically connect ho jaayega!</div>
+      </div>
+
+      <div style="background:var(--card);border-radius:var(--rad);padding:20px;box-shadow:var(--sh);border:1px solid var(--bdr)">
+        <div id="dbStEl" class="al ab" style="margin-bottom:16px">Checking connection...</div>
+
+        <!-- Step 1: Apps Script code -->
+        <h4 style="font-size:.82rem;font-weight:800;margin-bottom:12px">📋 Step 1 — Create Google Apps Script</h4>
+        <div class="step"><div class="stepn">1</div><div class="stepb">Go to <a href="https://script.google.com" target="_blank">script.google.com</a> → Click <strong>New Project</strong></div></div>
+        <div class="step"><div class="stepn">2</div><div class="stepb">Delete everything and paste this code:</div></div>
+        <pre id="appsScriptCode" style="background:var(--bg);padding:13px;border-radius:8px;font-size:.74rem;overflow-x:auto;border:1px solid var(--bdr);line-height:1.55;color:var(--txt);max-height:260px;overflow-y:auto">// ================================================================
+// IITE EXAM PORTAL — Google Apps Script Backend
+// Works as STANDALONE script — auto creates spreadsheet
+// Deploy: Execute as ME, Access: ANYONE
+// ================================================================
+
+var SHEET_NAME = 'IITE_Results';
+
+function getSheet() {
+  var props = PropertiesService.getScriptProperties();
+  var ssId = props.getProperty('SS_ID');
+  var ss;
+  try {
+    ss = ssId ? SpreadsheetApp.openById(ssId) : null;
+    if (!ss) throw new Error('create');
+  } catch(e) {
+    ss = SpreadsheetApp.create('IITE Exam Results');
+    props.setProperty('SS_ID', ss.getId());
+  }
+  var sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME);
+    sh.appendRow(['Name','Roll','Score','Total','Pct','Pass','Date','Time','Category','QuizTitle']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function doGet(e) {
+  try {
+    var action = e.parameter.action;
+    var cb = e.parameter.callback; // JSONP support
+    var result;
+
+    if (action === 'ping') {
+      result = {ok: true, msg: 'Connected!'};
+    } else if (action === 'load') {
+      var sh = getSheet();
+      var last = sh.getLastRow();
+      var rows = [];
+      if (last >= 2) {
+        var data = sh.getRange(2, 1, last-1, 10).getValues();
+        for (var i = 0; i < data.length; i++) {
+          if (data[i][0]) {
+            rows.push({idx:i+2, name:data[i][0], roll:data[i][1],
+              score:data[i][2], total:data[i][3], pct:data[i][4],
+              pass:data[i][5]==='PASS', date:data[i][6], time:data[i][7],
+              category:data[i][8], quizTitle:data[i][9]});
+          }
+        }
+      }
+      result = rows;
+    } else {
+      result = {ok: false};
+    }
+
+    var json = JSON.stringify(result);
+    // If JSONP callback requested, wrap in function call
+    if (cb) {
+      return ContentService.createTextOutput(cb + '(' + json + ')')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService.createTextOutput(json)
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch(err) {
+    var errJson = JSON.stringify({ok:false, error:err.message});
+    var cb2 = e.parameter.callback;
+    if (cb2) return ContentService.createTextOutput(cb2+'('+errJson+')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+    return ContentService.createTextOutput(errJson).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    var body = JSON.parse(e.postData.contents);
+    var sh = getSheet();
+    if (body.action === 'save') {
+      var d = body.data;
+      sh.appendRow([d.name||'',d.roll||'',d.score||0,d.total||0,d.pct||'0',
+        d.pass?'PASS':'FAIL',d.date||'',d.time||'',d.category||'All',d.quizTitle||'']);
+    } else if (body.action === 'deleteAll') {
+      var last = sh.getLastRow();
+      if (last > 1) sh.deleteRows(2, last-1);
+    } else if (body.action === 'delete' && body.idx) {
+      sh.deleteRow(parseInt(body.idx));
+    }
+    return ContentService.createTextOutput(JSON.stringify({ok:true}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({ok:false,error:err.message}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        <button class="btn bo bs" style="margin-top:8px" onclick="copyAppsScript()">📋 Copy Code</button>
+
+        <hr/>
+        <h4 style="font-size:.82rem;font-weight:800;margin-bottom:12px">🚀 Step 2 — Deploy as Web App</h4>
+        <div class="step"><div class="stepn">3</div><div class="stepb">In Apps Script: <strong>Extensions → Apps Script</strong> → top menu: <strong>Deploy → New Deployment</strong></div></div>
+        <div class="step"><div class="stepn">4</div><div class="stepb">Select type: <strong>Web app</strong> → Description: "IITE Exam" → Execute as: <strong>Me</strong> → Who has access: <strong>Anyone</strong> → Click <strong>Deploy</strong></div></div>
+        <div class="step"><div class="stepn">5</div><div class="stepb">Click <strong>Authorize access</strong> → allow → Copy the <strong>Web app URL</strong></div></div>
+        <div class="step"><div class="stepn">6</div><div class="stepb">Also create a <strong>Google Sheet</strong> first — in Apps Script: File → <strong>New → Spreadsheet</strong></div></div>
+
+        <hr/>
+        <h4 style="font-size:.82rem;font-weight:800;margin-bottom:8px">🔗 Step 3 — Paste Web App URL</h4>
+        <div class="fg">
+          <label class="fl">Google Apps Script Web App URL</label>
+          <input type="text" id="dbUrlEl" placeholder="https://script.google.com/macros/s/AKfyc.../exec"/>
+        </div>
+        <div id="dbUrlMsg" style="margin-top:8px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn bp bs" onclick="saveDbUrl()">💾 Save & Test Connection</button>
+          <button class="btn br bs" onclick="clearDbUrl()">✕ Remove URL</button>
+        </div>
+        <p style="font-size:.72rem;color:var(--mute);margin-top:10px">URL is saved in your browser. For all-device access, host this HTML file on Netlify/GitHub Pages.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Confirm Modal -->
+<div id="cfmModal" style="display:none" class="mwrap" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mbox">
+    <h3 id="cfmT">Confirm</h3>
+    <p style="color:var(--mute);font-size:.84rem;margin-top:6px" id="cfmM"></p>
+    <div class="mbtns">
+      <button class="btn bo bs" onclick="document.getElementById('cfmModal').style.display='none'">Cancel</button>
+      <button class="btn br bs" id="cfmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Q Modal -->
+<div id="editModal" style="display:none" class="mwrap" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mbox" style="max-width:540px">
+    <h3>Edit Question</h3>
+    <div class="fg" style="margin-top:11px"><label class="fl">Question</label><textarea id="eQT"></textarea></div>
+    <div class="og2">
+      <div class="fg" style="margin-bottom:8px"><label class="fl">A</label><input type="text" id="eOA"/></div>
+      <div class="fg" style="margin-bottom:8px"><label class="fl">B</label><input type="text" id="eOB"/></div>
+      <div class="fg" style="margin-bottom:8px"><label class="fl">C</label><input type="text" id="eOC"/></div>
+      <div class="fg" style="margin-bottom:8px"><label class="fl">D</label><input type="text" id="eOD"/></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="fg" style="margin:0"><label class="fl">Correct</label><select id="eAns"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+      <div class="fg" style="margin:0"><label class="fl">Category</label><input type="text" id="eCat"/></div>
+    </div>
+    <div class="mbtns">
+      <button class="btn bo bs" onclick="document.getElementById('editModal').style.display='none'">Cancel</button>
+      <button class="btn bp bs" onclick="saveEditQ()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     MAIN SCRIPT
+════════════════════════════════════ -->
+<script>
+var Qs=[],Cfg={title:'IITE Online Examination',time:90,pass:50,shuffle:false,shuffleOpts:false,negMarking:false,negVal:.25,showCat:true};
+var adminPwd='admin123';
+var allRes=[],filtRes=[];
+var cIdx=0,Ans=[],Flags=[],tmrInt=null,tleft=0;
+var pool=[],cName='',cRoll='',cCat='';
+var editIdx=-1;
+
+/* ─ PERSIST ─ */
+function saveL(){
+  localStorage.setItem('iite_qs',JSON.stringify(Qs));
+  localStorage.setItem('iite_cfg',JSON.stringify(Cfg));
+  localStorage.setItem('iite_pwd',adminPwd);
+}
+function loadL(){
+  try{Qs=JSON.parse(localStorage.getItem('iite_qs'))||[];}catch(e){Qs=[];}
+  try{Cfg=Object.assign(Cfg,JSON.parse(localStorage.getItem('iite_cfg')));}catch(e){}
+  adminPwd=localStorage.getItem('iite_pwd')||'admin123';
+  // DB_URL is baked in — do not override from localStorage
+}
+
+/* ─ THEME ─ */
+function toggleTheme(){
+  var d=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',d?'light':'dark');
+  localStorage.setItem('iite_theme',d?'light':'dark');
+  updTheme();
+}
+function updTheme(){
+  var d=document.documentElement.getAttribute('data-theme')==='dark';
+  document.querySelectorAll('.ibtn[onclick*="toggleTheme"]').forEach(function(b){b.textContent=d?'☀️':'🌙';});
+}
+(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('iite_theme')||'light');})();
+
+/* ─ SCREENS ─ */
+function goS(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');s.style.display='none';});
+  var el=document.getElementById(id);
+  el.style.display='flex';
+  el.style.flexDirection=(id==='adminScreen')?'row':'column';
+  setTimeout(function(){el.classList.add('active');updTheme();},10);
+}
+
+/* ─ HOME ─ */
+function startFlow(){
+  if(Qs.length<5){alert('Admin needs to add at least 5 questions first.');return;}
+  loadNameScreen();goS('nameScreen');
+  document.getElementById('cName').value='';
+  document.getElementById('cRoll').value='';
+  document.getElementById('beginBtn').disabled=true;
+}
+function loadNameScreen(){
+  document.getElementById('examTitle').textContent=Cfg.title;
+  // Show category-specific count
+  var catCount=cCat?Qs.filter(function(q){return (q.category||'')===cCat;}).length:Qs.length;
+  document.getElementById('examMeta').textContent=catCount+' Questions Available · 30 Random Questions · '+Cfg.time+' min · Pass: '+Cfg.pass+'%';
+  var nn=document.getElementById('negNotice');
+  if(Cfg.negMarking){nn.style.display='block';document.getElementById('negD').textContent=Cfg.negVal;}
+  else nn.style.display='none';
+  buildChips();
+}
+// ── 5 Fixed Categories ──
+var PRESET_CATS = ['CCC','O LEVEL M1-R5','O LEVEL M2-R5','O LEVEL M3-R5','O LEVEL M4-R5'];
+
+function buildChips(){
+  var el=document.getElementById('catChips');
+  var grp=document.getElementById('catGrp');
+  grp.style.display='block';
+  cCat=''; // reset — candidate MUST select a category
+  el.innerHTML=PRESET_CATS.map(function(c){
+    var cnt=Qs.filter(function(q){return (q.category||'')===c;}).length;
+    return '<button class="chip" onclick="pickCat(this,\''+c+'\')" style="display:flex;align-items:center;gap:5px">'+
+      c+'<span style="background:rgba(0,0,0,.1);border-radius:8px;padding:1px 6px;font-size:.65rem">'+cnt+'</span></button>';
+  }).join('');
+  // Begin button stays disabled until category selected
+  document.getElementById('beginBtn').disabled=true;
+}
+function pickCat(el,cat){
+  document.querySelectorAll('#catChips .chip').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  cCat=cat;
+  // Update meta with this category's count
+  var cnt=Qs.filter(function(q){return (q.category||'')===cat;}).length;
+  document.getElementById('examMeta').textContent=cnt+' Questions Available · 30 Random Questions · '+Cfg.time+' min · Pass: '+Cfg.pass+'%';
+  // Enable begin only if name also filled
+  var nm=document.getElementById('cName').value.trim();
+  document.getElementById('beginBtn').disabled=nm.length<2;
+}
+function checkName(){
+  var nm=document.getElementById('cName').value.trim();
+  // Need both name AND category
+  document.getElementById('beginBtn').disabled=(nm.length<2||!cCat);
+}
+function updHomeStats(r){
+  document.getElementById('hs-q').textContent=Qs.length;
+  if(r!==null&&r!==undefined){
+    document.getElementById('hs-a').textContent=r.length;
+    document.getElementById('hs-avg').textContent=r.length?Math.round(r.reduce(function(a,x){return a+parseFloat(x.pct||0);},0)/r.length)+'%':'—';
+  }
+}
+
+/* ─ QUIZ ─ */
+var EXAM_Q_COUNT = 30; // Always 30 random questions per exam
+
+function beginExam(){
+  cName=document.getElementById('cName').value.trim();
+  cRoll=document.getElementById('cRoll').value.trim();
+  if(!cName){alert('Please enter your name.');return;}
+  if(!cCat){alert('Please select a category/subject.');return;}
+
+  // Get all questions from selected category
+  var p=Qs.filter(function(q){return (q.category||'')===cCat;});
+
+  if(!p.length){
+    alert('No questions found for "'+cCat+'". Please ask admin to add questions for this category.');
+    return;
+  }
+  if(p.length<5){
+    alert('Only '+p.length+' question(s) found for "'+cCat+'". Admin needs to add more questions (minimum 5).');
+    return;
+  }
+
+  // Always shuffle and pick exactly 30 (or fewer if not enough)
+  shuffle(p);
+  var count=Math.min(EXAM_Q_COUNT, p.length);
+  p=p.slice(0,count);
+
+  pool=p.map(function(q){
+    if(Cfg.shuffleOpts){
+      var opts=q.options.slice(),ct=q.options[q.answer.charCodeAt(0)-65];
+      shuffle(opts);
+      return Object.assign({},q,{options:opts,answer:String.fromCharCode(65+opts.indexOf(ct))});
+    }
+    return Object.assign({},q);
+  });
+
+  Ans=new Array(pool.length).fill(null);
+  Flags=new Array(pool.length).fill(false);
+  cIdx=0;tleft=Cfg.time*60;
+  goS('quizScreen');renderQ();buildPal();startTmr();
+  var nh=document.getElementById('negHint');
+  if(Cfg.negMarking){nh.style.display='block';document.getElementById('negHV').textContent=Cfg.negVal;}
+  else nh.style.display='none';
+}
+function renderQ(){
+  var q=pool[cIdx];
+  document.getElementById('qCur').textContent=cIdx+1;
+  document.getElementById('qTot').textContent=pool.length;
+  document.getElementById('qPill').textContent=cName;
+  document.getElementById('qnlbl').textContent='QUESTION '+(cIdx+1);
+  document.getElementById('qTxt').textContent=q.question;
+  var cb=document.getElementById('qcatb');
+  if(Cfg.showCat&&q.category){cb.style.display='block';cb.textContent=q.category;}else cb.style.display='none';
+  var oc=document.getElementById('optsEl');oc.innerHTML='';
+  q.options.forEach(function(o,i){
+    var l=String.fromCharCode(65+i);
+    var d=document.createElement('div');
+    d.className='opt'+(Ans[cIdx]===l?' sel':'');
+    d.innerHTML='<div class="olbl">'+l+'</div><span>'+o+'</span>';
+    d.onclick=function(){Ans[cIdx]=l;renderQ();};
+    oc.appendChild(d);
+  });
+  var pct=Ans.filter(function(a){return a!==null;}).length/pool.length*100;
+  document.getElementById('progBar').style.width=pct+'%';
+  document.getElementById('prevBtn').disabled=cIdx===0;
+  document.getElementById('prevBtn').style.opacity=cIdx===0?'.3':'1';
+  document.getElementById('nextBtn').textContent=cIdx===pool.length-1?'✅ Review':'Next →';
+  var fb=document.getElementById('flagBtn');
+  fb.style.background=Flags[cIdx]?'var(--a)':'var(--al)';
+  fb.style.color=Flags[cIdx]?'#fff':'var(--a)';
+  updPal();
+}
+function toggleFlag(){Flags[cIdx]=!Flags[cIdx];renderQ();}
+function navQ(d){var n=cIdx+d;if(n<0||n>=pool.length)return;cIdx=n;renderQ();}
+function buildPal(){
+  var g=document.getElementById('palGrid');g.innerHTML='';
+  pool.forEach(function(_,i){
+    var b=document.createElement('button');b.className='pb2';b.textContent=i+1;
+    b.onclick=function(){cIdx=i;renderQ();};g.appendChild(b);
+  });
+}
+function updPal(){
+  document.querySelectorAll('.pb2').forEach(function(b,i){
+    b.className='pb2'+(i===cIdx?' cur':Flags[i]?' flg':Ans[i]!==null?' ans':'');
+  });
+}
+function startTmr(){clearInterval(tmrInt);showTmr();tmrInt=setInterval(function(){tleft--;showTmr();if(tleft<=0){clearInterval(tmrInt);submitExam(true);}},1000);}
+function showTmr(){
+  var m=Math.floor(tleft/60).toString().padStart(2,'0'),s=(tleft%60).toString().padStart(2,'0');
+  var el=document.getElementById('timerEl');
+  el.textContent='⏱ '+m+':'+s;
+  el.className='tmr'+(tleft<30?' crit':tleft<120?' warn':'');
+}
+function confirmSub(){
+  showCfm('Submit Exam','Are you sure? You cannot change answers after submission.',function(){submitExam(false);});
+}
+function submitExam(auto){
+  clearInterval(tmrInt);
+  document.getElementById('cfmModal').style.display='none';
+  var correct=0,wrong=0,skip=0,neg=0;
+  pool.forEach(function(q,i){
+    if(Ans[i]===null)skip++;
+    else if(Ans[i]===q.answer)correct++;
+    else{wrong++;if(Cfg.negMarking)neg+=parseFloat(Cfg.negVal||.25);}
+  });
+  var total=pool.length;
+  var pct=((correct/total)*100).toFixed(1);
+  var pass=parseFloat(pct)>=Cfg.pass;
+  var dt=new Date();
+  var rec={name:cName,roll:cRoll||'—',score:correct,total:total,pct:pct,pass:pass,correct:correct,wrong:wrong,skip:skip,negDeduct:neg.toFixed(2),category:cCat||'All',date:dt.toLocaleDateString(),time:dt.toLocaleTimeString(),quizTitle:Cfg.title};
+  // Render result
+  document.getElementById('rAva').textContent=cName.charAt(0).toUpperCase();
+  document.getElementById('rName').textContent=cName;
+  document.getElementById('rRoll').textContent=cRoll?'Roll No: '+cRoll:'';
+  document.getElementById('rNum').textContent=correct;
+  document.getElementById('rDen').textContent='/'+total;
+  document.getElementById('rPct').textContent=pct+'%';
+  document.getElementById('rC').textContent=correct;
+  document.getElementById('rW').textContent=wrong;
+  document.getElementById('rS').textContent=skip;
+  document.getElementById('rDate').textContent='Submitted: '+dt.toLocaleString()+(auto?' (time expired)':'');
+  var badge=document.getElementById('rBadge');
+  badge.className='ppass '+(pass?'pass':'fail');
+  badge.textContent=pass?'✅ PASSED':'❌ FAILED';
+  var circ=2*Math.PI*54;
+  setTimeout(function(){
+    var arc=document.getElementById('sarc');
+    arc.style.strokeDashoffset=circ-(correct/total)*circ;
+    arc.style.stroke=pass?'var(--g)':'var(--r)';
+  },300);
+  if(Cfg.negMarking&&neg>0){document.getElementById('negDed').style.display='block';document.getElementById('negDV').textContent=neg.toFixed(2);}
+  else document.getElementById('negDed').style.display='none';
+  // Review
+  var rc=document.getElementById('revEl');rc.innerHTML='';
+  pool.forEach(function(q,i){
+    var d=document.createElement('div');d.className='revi';
+    var opts='';
+    q.options.forEach(function(o,j){
+      var l=String.fromCharCode(65+j);
+      var cls=l===q.answer?'rc':l===Ans[i]&&l!==q.answer?'rw':'';
+      opts+='<div class="revo '+cls+'"><strong style="min-width:15px">'+l+'</strong> '+o+(l===q.answer?' ✅':'')+(l===Ans[i]&&l!==q.answer?' ❌':'')+'</div>';
+    });
+    d.innerHTML='<div class="revq">Q'+(i+1)+'. '+q.question+(Ans[i]===null?' <span class="bdg bdgb">Skipped</span>':'')+'</div>'+opts;
+    rc.appendChild(d);
+  });
+  goS('resultScreen');window.scrollTo(0,0);
+  // Save to DB
+  var se=document.getElementById('dbSaveEl');
+  se.innerHTML='<span class="dbsave dbwait">⏳ Saving to database...</span>';
+  window.dbSave(rec,function(ok){
+    se.innerHTML=ok
+      ?'<span class="dbsave dbok">✅ Result saved to database!</span>'
+      :'<span class="dbsave dberr">⚠️ Not saved — setup database in Admin Panel</span>';
+  });
+}
+
+/* ─ ADMIN ─ */
+function doLogin(){
+  if(document.getElementById('apwd').value===adminPwd){
+    goS('adminScreen');
+    document.getElementById('adminScreen').style.display='flex';
+    aTab('dashboard');renderQList();loadSet();updCatSug();loadResults();
+    setTimeout(function(){updDbSetupStatus();},200);
+  }else document.getElementById('loginErr').style.display='block';
+}
+function doLogout(){goS('homeScreen');}
+function aTab(t){
+  document.querySelectorAll('.ap').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.alink').forEach(function(b){b.classList.remove('on');});
+  document.getElementById('ap-'+t).classList.add('on');
+  document.getElementById('abt-'+t).classList.add('on');
+  if(t==='results')loadResults();
+  if(t==='dashboard')renderDash();
+  if(t==='analytics')renderAnalytics();
+  if(t==='questions'){renderQList();updCatSug();}
+  if(t==='dbsetup')updDbSetupStatus();
+}
+
+/* ─ RESULTS ─ */
+function loadResults(){
+  var rb=document.getElementById('resBar');
+  var ab=document.getElementById('adBar');
+  if(!DB_URL){
+    var msg='<span style="font-weight:700">⚠️ Database not setup.</span> Go to <a href="#" onclick="aTab(\'dbsetup\')" style="color:var(--r);font-weight:700">DB Setup tab</a> to connect.';
+    if(rb){rb.className='al ar';rb.innerHTML=msg;}
+    if(ab){ab.className='al ar';ab.innerHTML=msg;}
+    renderResTable([]);return;
+  }
+  if(rb){rb.className='al ab';rb.innerHTML='<span class="spin"></span> Loading results...';}
+  window.dbLoad(function(data){
+    if(!data){
+      if(rb){rb.className='al ar';rb.innerHTML='❌ Could not load — check DB Setup tab';}
+      if(ab){ab.className='al ar';ab.innerHTML='❌ Database error — check DB Setup tab';}
+      return;
+    }
+    allRes=data;filtRes=data.slice();
+    renderResTable(filtRes);renderDash();updHomeStats(data);
+    if(rb){rb.className='al ag';rb.innerHTML='<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px;animation:glow 2s infinite"></span><strong>Connected</strong> — '+data.length+' results loaded';}
+    if(ab){ab.className='al ag';ab.innerHTML='<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px;animation:glow 2s infinite"></span><strong>Database Connected</strong> — '+data.length+' total results';}
+    dbSetStatus('on','Connected');
+  });
+}
+function filterRes(){
+  var f=document.getElementById('rfSt').value;
+  var s=document.getElementById('rfSr').value.toLowerCase();
+  filtRes=allRes.filter(function(r){
+    var mf=!f||(f==='pass'&&r.pass)||(f==='fail'&&!r.pass);
+    var ms=!s||String(r.name||'').toLowerCase().includes(s)||String(r.roll||'').toLowerCase().includes(s);
+    return mf&&ms;
+  });
+  renderResTable(filtRes);
+}
+function renderResTable(data){
+  var tb=document.getElementById('resTb');
+  var nm=document.getElementById('noRes');
+  if(!data||!data.length){tb.innerHTML='';nm.style.display='block';return;}
+  nm.style.display='none';
+  tb.innerHTML=data.map(function(r,i){
+    return '<tr>'+
+      '<td style="font-weight:700;color:var(--mute)">'+(i+1)+'</td>'+
+      '<td><strong>'+r.name+'</strong></td>'+
+      '<td style="color:var(--mute)">'+(r.roll||'—')+'</td>'+
+      '<td>'+(r.category?'<span class="bdg bdgu">'+r.category+'</span>':'-')+'</td>'+
+      '<td style="font-weight:700">'+r.score+'/'+r.total+'</td>'+
+      '<td style="font-weight:800;color:'+(parseFloat(r.pct)>=Cfg.pass?'var(--g)':'var(--r)')+'">'+r.pct+'%</td>'+
+      '<td><span class="bdg '+(r.pass?'bdgg':'bdgr')+'">'+(r.pass?'PASS':'FAIL')+'</span></td>'+
+      '<td style="color:var(--mute);font-size:.76rem">'+(r.date||'')+'</td>'+
+      '<td style="color:var(--mute);font-size:.76rem">'+(r.time||'')+'</td>'+
+      '</tr>';
+  }).join('');
+}
+function renderDash(){
+  var t=allRes.length,p=allRes.filter(function(r){return r.pass;}).length;
+  var avg=t?Math.round(allRes.reduce(function(a,r){return a+parseFloat(r.pct||0);},0)/t):0;
+  document.getElementById('ds-q').textContent=Qs.length;
+  document.getElementById('ds-a').textContent=t;
+  document.getElementById('ds-p').textContent=p;
+  document.getElementById('ds-avg').textContent=t?avg+'%':'—';
+  var mc=document.getElementById('miniChart');
+  var last=allRes.slice(0,10).reverse();
+  if(!last.length){mc.innerHTML='<span style="color:var(--mute);font-size:.77rem">No results yet</span>';return;}
+  var mx=Math.max.apply(null,last.map(function(r){return parseFloat(r.pct||0);}));
+  mc.innerHTML=last.map(function(r){
+    var h=Math.round(parseFloat(r.pct||0)/mx*58);
+    var col=parseFloat(r.pct)>=Cfg.pass?'linear-gradient(180deg,#34c97a,#0a9950)':'linear-gradient(180deg,#f87171,#e01f1f)';
+    return '<div class="mbc"><div class="mb" style="height:'+h+'px;background:'+col+'"></div><div class="mbl">'+(r.name||'').split(' ')[0]+'</div></div>';
+  }).join('');
+}
+function renderAnalytics(){
+  var el=document.getElementById('anEl');
+  if(!allRes.length){el.innerHTML='<div class="al aa">No results yet. Load results first.</div>';return;}
+  var b={'0-20':0,'21-40':0,'41-60':0,'61-80':0,'81-100':0};
+  allRes.forEach(function(r){var p=parseFloat(r.pct);if(p<=20)b['0-20']++;else if(p<=40)b['21-40']++;else if(p<=60)b['41-60']++;else if(p<=80)b['61-80']++;else b['81-100']++;});
+  var mx=Math.max.apply(null,Object.values(b));
+  var bars=Object.entries(b).map(function(kv){return '<div class="dbc"><div class="dbn">'+kv[1]+'</div><div class="dbr" style="height:'+(mx?Math.round(kv[1]/mx*85):0)+'px"></div><div class="dbl">'+kv[0]+'%</div></div>';}).join('');
+  var cats=[...new Set(allRes.map(function(r){return r.category||'All';}))];
+  var cRows=cats.map(function(c){var cr=allRes.filter(function(r){return (r.category||'All')===c;});var ca=Math.round(cr.reduce(function(a,r){return a+parseFloat(r.pct||0);},0)/cr.length);var cp=Math.round(cr.filter(function(r){return r.pass;}).length/cr.length*100);return '<tr><td>'+c+'</td><td>'+cr.length+'</td><td style="font-weight:700">'+ca+'%</td><td><span class="bdg '+(cp>=50?'bdgg':'bdgr')+'">'+cp+'%</span></td></tr>';}).join('');
+  var top5=[].concat(allRes).sort(function(a,b){return parseFloat(b.pct)-parseFloat(a.pct);}).slice(0,5);
+  el.innerHTML='<div class="angrid">'+
+    '<div class="ancard"><h4>Score Distribution</h4><div class="dbars">'+bars+'</div></div>'+
+    '<div class="ancard"><h4>Category Performance</h4><div class="tw"><table><thead><tr><th>Category</th><th>Attempts</th><th>Avg</th><th>Pass%</th></tr></thead><tbody>'+cRows+'</tbody></table></div></div>'+
+    '</div>'+
+    '<div class="ancard" style="margin-top:12px"><h4>Top 5 Performers</h4><div class="tw"><table><thead><tr><th>#</th><th>Name</th><th>Score</th><th>%</th></tr></thead><tbody>'+
+    top5.map(function(r,i){return '<tr><td>'+['🥇','🥈','🥉','4','5'][i]+'</td><td><strong>'+r.name+'</strong></td><td>'+r.score+'/'+r.total+'</td><td style="font-weight:800;color:var(--g)">'+r.pct+'%</td></tr>';}).join('')+
+    '</tbody></table></div></div>';
+}
+function confirmClear(){
+  showCfm('Delete All Results','This permanently deletes ALL results. Cannot be undone.',function(){
+    window.dbDelAll(function(ok){
+      allRes=[];filtRes=[];renderResTable([]);renderDash();
+      if(ok)alert('All results deleted.');
+      loadResults();
+    });
+  });
+}
+function expCSV(){
+  if(!filtRes.length)return;
+  var csv='Name,Roll,Category,Score,Total,Percentage,Status,Date,Time\n';
+  filtRes.forEach(function(r){csv+='"'+r.name+'","'+(r.roll||'')+'","'+(r.category||'')+'",'+r.score+','+r.total+','+r.pct+'%,'+(r.pass?'PASS':'FAIL')+',"'+(r.date||'')+'","'+(r.time||'')+'"\n';});
+  var b=new Blob([csv],{type:'text/csv'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='IITE_Results.csv';a.click();
+}
+
+/* ─ DB SETUP ─ */
+function updDbSetupStatus(){
+  var el=document.getElementById('dbStEl');
+  var inp=document.getElementById('dbUrlEl');
+  if(inp&&DB_URL)inp.value=DB_URL;
+  if(!el)return;
+  if(!DB_URL){el.className='al ar';el.innerHTML='🔴 <strong>Not Setup</strong> — Paste your Apps Script URL below to connect.';}
+  else{el.className='al ab';el.innerHTML='<span class="spin"></span> Testing connection to: '+DB_URL.slice(0,50)+'...';}
+}
+function saveDbUrl(){
+  var url=(document.getElementById('dbUrlEl').value||'').trim();
+  var msg=document.getElementById('dbUrlMsg');
+  if(!url){msg.innerHTML='<div class="al ar">Please enter the URL.</div>';return;}
+  if(!url.includes('script.google.com')){msg.innerHTML='<div class="al ar">URL must be from script.google.com</div>';return;}
+  DB_URL=url;
+  localStorage.setItem('iite_dburl',url);
+  msg.innerHTML='<div class="al ab"><span class="spin"></span> Saved! Testing connection...</div>';
+  // Test
+  fetch(url+'?action=ping&t='+Date.now())
+    .then(function(r){return r.json();})
+    .then(function(d){
+      if(d&&d.ok){
+        msg.innerHTML='<div class="al ag">✅ <strong>Connected successfully!</strong> Database is working. All results will now be saved here.</div>';
+        dbSetStatus('on','Connected');
+        loadResults();
+      }else{
+        msg.innerHTML='<div class="al ar">❌ Connected but got unexpected response. Check Apps Script code.</div>';
+      }
+    })
+    .catch(function(e){
+      msg.innerHTML='<div class="al ar">❌ Connection failed: '+e.message+'<br><small>Make sure: 1) Deployed as Web App 2) Access set to "Anyone" 3) URL is correct</small></div>';
+    });
+}
+function clearDbUrl(){
+  DB_URL='';localStorage.removeItem('iite_dburl');
+  document.getElementById('dbUrlEl').value='';
+  document.getElementById('dbUrlMsg').innerHTML='<div class="al aa">URL removed.</div>';
+  dbSetStatus('off','Not Setup');
+}
+function copyAppsScript(){
+  var code=document.getElementById('appsScriptCode').textContent;
+  navigator.clipboard.writeText(code).then(function(){alert('✅ Code copied! Paste it in Google Apps Script.');}).catch(function(){alert('Select and copy the code manually.');});
+}
+
+/* ─ QUESTIONS ─ */
+function getCats(){return PRESET_CATS;}
+function updCatSug(){
+  // Always show 5 preset categories
+  document.getElementById('catSug').innerHTML=PRESET_CATS.map(function(c){return '<option value="'+c+'">';}).join('');
+  var sel=document.getElementById('qCatF');
+  sel.innerHTML='<option value="">All Categories</option>'+PRESET_CATS.map(function(c){
+    var cnt=Qs.filter(function(q){return (q.category||'')===c;}).length;
+    return '<option value="'+c+'">'+c+' ('+cnt+')</option>';
+  }).join('');
+}
+function renderQList(){
+  var s=(document.getElementById('qSrch')&&document.getElementById('qSrch').value||'').toLowerCase();
+  var cf=document.getElementById('qCatF')&&document.getElementById('qCatF').value||'';
+  var list=Qs.map(function(q,i){return Object.assign({},q,{_i:i});});
+  if(s)list=list.filter(function(q){return q.question.toLowerCase().includes(s);});
+  if(cf)list=list.filter(function(q){return (q.category||'')===cf;});
+  var hd=document.getElementById('qHd');
+  if(hd)hd.textContent='Questions ('+Qs.length+(list.length!==Qs.length?', showing '+list.length:'')+')';
+  var al=document.getElementById('qAlertEl');
+  if(al)al.innerHTML=Qs.length<5?'<div class="al ar">⚠️ Need at least 5 questions.</div>':Qs.length<20?'<div class="al aa">ℹ️ '+Qs.length+' questions. Recommended: 20+</div>':'';
+  var el=document.getElementById('qListEl');if(!el)return;
+  if(!list.length){el.innerHTML='<div style="text-align:center;padding:24px;color:var(--mute)">No questions match.</div>';return;}
+  el.innerHTML=list.map(function(q){
+    return '<div class="qitem">'+
+      '<div class="qnb">'+(q._i+1)+'</div>'+
+      '<div class="qc"><div class="qq">'+q.question+'</div>'+
+      '<div class="qopts">'+q.options.map(function(o,j){var l=String.fromCharCode(65+j);return '<span class="qtg '+(l===q.answer?'ctg':'')+'" >'+l+': '+o+'</span>';}).join('')+(q.category?'<span class="qctg">📁 '+q.category+'</span>':'')+'</div></div>'+
+      '<button class="btn bo bs" onclick="openEdit('+q._i+')" style="margin-right:4px;flex-shrink:0">✏️</button>'+
+      '<button class="btn br bs" onclick="delQ('+q._i+')" style="flex-shrink:0">✕</button></div>';
+  }).join('');
+}
+function addQ(){
+  var q=document.getElementById('nQT').value.trim();
+  var oa=document.getElementById('nOA').value.trim(),ob=document.getElementById('nOB').value.trim();
+  var oc=document.getElementById('nOC').value.trim(),od=document.getElementById('nOD').value.trim();
+  var ans=document.getElementById('nAns').value,cat=document.getElementById('nCat').value.trim();
+  var err=document.getElementById('addErr');
+  if(!q||!oa||!ob||!oc||!od){err.style.display='block';err.textContent='Fill all required fields.';return;}
+  err.style.display='none';
+  Qs.push({question:q,options:[oa,ob,oc,od],answer:ans,category:cat});
+  saveL();
+  ['nQT','nOA','nOB','nOC','nOD','nCat'].forEach(function(id){document.getElementById(id).value='';});
+  renderQList();renderDash();updCatSug();
+}
+function delQ(i){if(!confirm('Delete this question?'))return;Qs.splice(i,1);saveL();renderQList();renderDash();updCatSug();}
+function openEdit(i){
+  editIdx=i;var q=Qs[i];
+  document.getElementById('eQT').value=q.question;
+  document.getElementById('eOA').value=q.options[0]||'';
+  document.getElementById('eOB').value=q.options[1]||'';
+  document.getElementById('eOC').value=q.options[2]||'';
+  document.getElementById('eOD').value=q.options[3]||'';
+  document.getElementById('eAns').value=q.answer;
+  document.getElementById('eCat').value=q.category||'';
+  document.getElementById('editModal').style.display='flex';
+}
+function saveEditQ(){
+  if(editIdx<0)return;
+  Qs[editIdx]={question:document.getElementById('eQT').value.trim(),options:[document.getElementById('eOA').value.trim(),document.getElementById('eOB').value.trim(),document.getElementById('eOC').value.trim(),document.getElementById('eOD').value.trim()],answer:document.getElementById('eAns').value,category:document.getElementById('eCat').value.trim()};
+  saveL();document.getElementById('editModal').style.display='none';
+  renderQList();updCatSug();editIdx=-1;
+}
+function dlQs(){
+  var b=new Blob([JSON.stringify(Qs,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='questions.json';a.click();
+}
+function dlSample(){
+  var s=[
+    {question:"What is the capital of France?",options:["Berlin","Madrid","Paris","Rome"],answer:"C",category:"Geography"},
+    {question:"Which planet is closest to the Sun?",options:["Venus","Earth","Mars","Mercury"],answer:"D",category:"Science"},
+    {question:"15 × 8 = ?",options:["100","110","120","130"],answer:"C",category:"Mathematics"},
+    {question:"Who wrote Romeo and Juliet?",options:["Dickens","Shakespeare","Hemingway","Twain"],answer:"B",category:"Literature"},
+    {question:"Chemical formula of water?",options:["CO2","H2O2","H2O","NaCl"],answer:"C",category:"Science"}
+  ];
+  var b=new Blob([JSON.stringify(s,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sample_questions.json';a.click();
+}
+function handleUp(e){
+  var file=e.target.files[0];if(!file)return;
+  var r=new FileReader();
+  r.onload=function(ev){
+    try{
+      var data=JSON.parse(ev.target.result);
+      if(!Array.isArray(data))throw new Error('Must be array');
+      var n=0;
+      data.forEach(function(q){
+        if(q.question&&Array.isArray(q.options)&&q.options.length===4&&q.answer){
+          Qs.push({question:q.question.trim(),options:q.options.map(function(o){return String(o).trim();}),answer:q.answer.toUpperCase().charAt(0),category:(q.category||'').trim()});
+          n++;
+        }
+      });
+      saveL();renderQList();renderDash();updCatSug();
+      document.getElementById('upMsg').innerHTML='<div class="al ag">✅ '+n+' questions imported!</div>';
+    }catch(e){document.getElementById('upMsg').innerHTML='<div class="al ar">❌ '+e.message+'</div>';}
+    e.target.value='';
+  };
+  r.readAsText(file);
+}
+
+/* ─ SETTINGS ─ */
+function loadSet(){
+  document.getElementById('sTitle').value=Cfg.title;
+  document.getElementById('sTime').value=Cfg.time;
+  document.getElementById('sPass').value=Cfg.pass;
+  document.getElementById('sShQ').checked=Cfg.shuffle||false;
+  document.getElementById('sShO').checked=Cfg.shuffleOpts||false;
+  document.getElementById('sNeg').checked=Cfg.negMarking||false;
+  document.getElementById('sNegV').value=Cfg.negVal||.25;
+  document.getElementById('sShowC').checked=Cfg.showCat||false;
+  toggleNeg();
+}
+function toggleNeg(){document.getElementById('negBox').style.display=document.getElementById('sNeg').checked?'block':'none';}
+function saveSet(){
+  Cfg.title=document.getElementById('sTitle').value||'IITE Examination';
+  Cfg.time=parseInt(document.getElementById('sTime').value)||30;
+  Cfg.pass=parseInt(document.getElementById('sPass').value)||60;
+  Cfg.shuffle=document.getElementById('sShQ').checked;
+  Cfg.shuffleOpts=document.getElementById('sShO').checked;
+  Cfg.negMarking=document.getElementById('sNeg').checked;
+  Cfg.negVal=parseFloat(document.getElementById('sNegV').value)||.25;
+  Cfg.showCat=document.getElementById('sShowC').checked;
+  saveL();
+  var m=document.getElementById('savedEl');m.style.display='inline';
+  setTimeout(function(){m.style.display='none';},2000);
+}
+function changePwd(){
+  var p1=document.getElementById('nPwd').value,p2=document.getElementById('cPwd').value;
+  var m=document.getElementById('pwdMsg');
+  if(!p1){m.innerHTML='<div class="al ar">Enter password.</div>';return;}
+  if(p1!==p2){m.innerHTML='<div class="al ar">Passwords do not match.</div>';return;}
+  adminPwd=p1;saveL();
+  m.innerHTML='<div class="al ag">✅ Password updated.</div>';
+  document.getElementById('nPwd').value='';document.getElementById('cPwd').value='';
+}
+
+/* ─ MODAL ─ */
+function showCfm(t,m,cb){
+  document.getElementById('cfmT').textContent=t;
+  document.getElementById('cfmM').textContent=m;
+  document.getElementById('cfmOk').onclick=function(){document.getElementById('cfmModal').style.display='none';cb();};
+  document.getElementById('cfmModal').style.display='flex';
+}
+
+/* ─ UTILS ─ */
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ─ INIT ─ */
+loadL();
+// Replace old-category questions with new categories on first load
+(function(){
+  var oldCats=['Geography','Science','Mathematics','Literature','History'];
+  var hasOld=Qs.length&&Qs.every(function(q){return oldCats.indexOf(q.category)>=0;});
+  if(hasOld){Qs=[];saveL();}
+})();
+if(!Qs.length){
+  Qs=[
+    // ── CCC (10 sample questions) ──
+    {question:"CCC stands for?",options:["Course on Computer Concepts","Certificate in Computer Communication","Computer Concept Course","Course on Computer Communication"],answer:"A",category:"CCC"},
+    {question:"Which organisation conducts CCC exam in India?",options:["DOEACC","NIELIT","NIC","NIOS"],answer:"B",category:"CCC"},
+    {question:"Full form of CPU is?",options:["Central Processing Unit","Computer Processing Unit","Central Program Unit","Central Process Utility"],answer:"A",category:"CCC"},
+    {question:"Which key is used to close a window?",options:["Alt+F4","Ctrl+F4","Alt+F2","Ctrl+W"],answer:"A",category:"CCC"},
+    {question:"Which of the following is an Input device?",options:["Monitor","Printer","Scanner","Speaker"],answer:"C",category:"CCC"},
+    {question:"What does URL stand for?",options:["Uniform Resource Locator","Universal Resource Link","Uniform Reference Locator","Universal Record Locator"],answer:"A",category:"CCC"},
+    {question:"Which of the following is a Web Browser?",options:["MS Word","Mozilla Firefox","MS Excel","VLC"],answer:"B",category:"CCC"},
+    {question:"What is the shortcut to copy text?",options:["Ctrl+X","Ctrl+V","Ctrl+C","Ctrl+P"],answer:"C",category:"CCC"},
+    {question:"Which is NOT an Operating System?",options:["Windows","Linux","Oracle","Android"],answer:"C",category:"CCC"},
+    {question:"LibreOffice Impress is used for?",options:["Word Processing","Spreadsheet","Presentations","Database"],answer:"C",category:"CCC"},
+    // ── O LEVEL M1-R5 (10 sample questions) ──
+    {question:"M1-R5 module of O Level covers which topic?",options:["Web Designing","IT Tools & Network Basics","Programming in C","Database Management"],answer:"B",category:"O LEVEL M1-R5"},
+    {question:"Which of these is an example of System Software?",options:["MS Word","VLC Player","Windows OS","Google Chrome"],answer:"C",category:"O LEVEL M1-R5"},
+    {question:"What does LAN stand for?",options:["Large Area Network","Local Area Network","Light Area Network","Long Access Node"],answer:"B",category:"O LEVEL M1-R5"},
+    {question:"Which protocol is used to send emails?",options:["FTP","HTTP","SMTP","POP3"],answer:"C",category:"O LEVEL M1-R5"},
+    {question:"RAM stands for?",options:["Random Access Memory","Read Access Memory","Remote Access Memory","Random Allocated Memory"],answer:"A",category:"O LEVEL M1-R5"},
+    {question:"Which of the following is volatile memory?",options:["ROM","Hard Disk","RAM","Flash Drive"],answer:"C",category:"O LEVEL M1-R5"},
+    {question:"1 GB = ?",options:["1000 MB","1024 MB","512 MB","2048 MB"],answer:"B",category:"O LEVEL M1-R5"},
+    {question:"Which topology connects all devices to a single cable?",options:["Star","Ring","Bus","Mesh"],answer:"C",category:"O LEVEL M1-R5"},
+    {question:"HTML stands for?",options:["Hyper Text Markup Language","High Text Markup Language","Hyper Transfer Markup Language","Hyper Text Making Language"],answer:"A",category:"O LEVEL M1-R5"},
+    {question:"What is the default port for HTTP?",options:["21","25","80","443"],answer:"C",category:"O LEVEL M1-R5"},
+    // ── O LEVEL M2-R5 (10 sample questions) ──
+    {question:"M2-R5 covers which subject?",options:["Web Designing","C Programming","Database Management","IT Tools"],answer:"C",category:"O LEVEL M2-R5"},
+    {question:"Which is a Data Definition Language (DDL) command?",options:["SELECT","INSERT","CREATE","UPDATE"],answer:"C",category:"O LEVEL M2-R5"},
+    {question:"What does SQL stand for?",options:["Structured Query Language","Simple Query Language","Standard Query Language","Sequential Query Language"],answer:"A",category:"O LEVEL M2-R5"},
+    {question:"Which command removes a table in SQL?",options:["DELETE TABLE","REMOVE TABLE","DROP TABLE","ERASE TABLE"],answer:"C",category:"O LEVEL M2-R5"},
+    {question:"Primary Key in a database is?",options:["Any column","Unique identifier for each row","Can have NULL values","Foreign table key"],answer:"B",category:"O LEVEL M2-R5"},
+    {question:"Which SQL command retrieves data?",options:["INSERT","SELECT","UPDATE","DELETE"],answer:"B",category:"O LEVEL M2-R5"},
+    {question:"RDBMS stands for?",options:["Relational Database Management System","Real Database Management System","Remote Database Management System","Regular Database Management System"],answer:"A",category:"O LEVEL M2-R5"},
+    {question:"Which is NOT a valid SQL data type?",options:["INT","VARCHAR","BOOLEAN","ALPHA"],answer:"D",category:"O LEVEL M2-R5"},
+    {question:"JOIN in SQL is used to?",options:["Delete records","Combine rows from two tables","Create a new table","Update records"],answer:"B",category:"O LEVEL M2-R5"},
+    {question:"WHERE clause in SQL is used for?",options:["Sorting","Filtering records","Grouping","Joining tables"],answer:"B",category:"O LEVEL M2-R5"},
+    // ── O LEVEL M3-R5 (10 sample questions) ──
+    {question:"M3-R5 covers which topic?",options:["Database","Programming & Problem Solving through Python","Web Design","Networking"],answer:"B",category:"O LEVEL M3-R5"},
+    {question:"Which keyword is used to define a function in Python?",options:["func","define","def","function"],answer:"C",category:"O LEVEL M3-R5"},
+    {question:"What is the output of: print(2**3)?",options:["6","8","9","5"],answer:"B",category:"O LEVEL M3-R5"},
+    {question:"Which data type is mutable in Python?",options:["Tuple","String","Integer","List"],answer:"D",category:"O LEVEL M3-R5"},
+    {question:"How do you insert a comment in Python?",options:["// comment","/* comment */","# comment","-- comment"],answer:"C",category:"O LEVEL M3-R5"},
+    {question:"What does len() function do in Python?",options:["Returns length","Converts to integer","Creates a list","Finds minimum"],answer:"A",category:"O LEVEL M3-R5"},
+    {question:"Which is NOT a Python data type?",options:["int","float","char","str"],answer:"C",category:"O LEVEL M3-R5"},
+    {question:"Python is which type of language?",options:["Compiled","Assembly","Interpreted","Machine"],answer:"C",category:"O LEVEL M3-R5"},
+    {question:"Which loop runs at least once?",options:["for","while","do-while","None"],answer:"C",category:"O LEVEL M3-R5"},
+    {question:"What is the index of first element in Python list?",options:["1","-1","0","None"],answer:"C",category:"O LEVEL M3-R5"},
+    // ── O LEVEL M4-R5 (10 sample questions) ──
+    {question:"M4-R5 covers which topic?",options:["Python","Web Design & Publishing","Database","Networking"],answer:"B",category:"O LEVEL M4-R5"},
+    {question:"HTML is used for?",options:["Styling web pages","Creating web page structure","Database queries","Programming logic"],answer:"B",category:"O LEVEL M4-R5"},
+    {question:"CSS stands for?",options:["Computer Style Sheet","Creative Style Sheet","Cascading Style Sheet","Colorful Style Sheet"],answer:"C",category:"O LEVEL M4-R5"},
+    {question:"Which HTML tag is used for the largest heading?",options:["<h6>","<h3>","<h1>","<heading>"],answer:"C",category:"O LEVEL M4-R5"},
+    {question:"Which attribute gives a hyperlink in HTML?",options:["src","href","link","url"],answer:"B",category:"O LEVEL M4-R5"},
+    {question:"JavaScript is used for?",options:["Styling","Structure","Interactivity","Database"],answer:"C",category:"O LEVEL M4-R5"},
+    {question:"Which HTML tag creates an unordered list?",options:["<ol>","<ul>","<li>","<list>"],answer:"B",category:"O LEVEL M4-R5"},
+    {question:"Which CSS property changes text color?",options:["text-color","font-color","color","foreground"],answer:"C",category:"O LEVEL M4-R5"},
+    {question:"FTP stands for?",options:["File Transfer Protocol","Fast Transfer Protocol","File Text Protocol","Format Transfer Protocol"],answer:"A",category:"O LEVEL M4-R5"},
+    {question:"Which tag is used to insert an image in HTML?",options:["<image>","<img>","<pic>","<photo>"],answer:"B",category:"O LEVEL M4-R5"}
+  ];
+  saveL();
+}
+updHomeStats([]);
+// Init loader
+setTimeout(function(){
+  var l=document.getElementById('loader');
+  l.style.opacity='0';l.style.transition='opacity .3s';
+  setTimeout(function(){l.style.display='none';},300);
+  goS('homeScreen');updTheme();
+  // Load home stats if DB is configured
+  if(DB_URL){
+    setTimeout(function(){
+      window.dbLoad(function(data){if(data)updHomeStats(data);});
+    },1000);
+  }
+},500);
+</script>
+</body>
+</html>
